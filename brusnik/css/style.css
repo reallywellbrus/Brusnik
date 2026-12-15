@@ -3532,3 +3532,35 @@ html { overflow-x: hidden; }
   .meow-btn { width: 38px; padding: 0; justify-content: center; }
   .meow-label { display: none; }
 }
+
+
+.translation-override {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(198, 74, 53, .22);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.translation-override .btn {
+  flex: 0 0 auto;
+  height: 34px;
+  padding: 0 13px;
+  font-size: 11px;
+}
+.translation-override-note {
+  margin-top: 8px;
+  color: var(--green);
+  font-size: 11.5px;
+  font-weight: 900;
+}
+
+@media (max-width: 520px) {
+  .translation-override { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .translation-override .btn { width: 100%; }
+}

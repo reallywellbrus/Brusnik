@@ -89,6 +89,14 @@
       .trim();
   }
 
+  const TRANSLATION_NUMBER_WORDS = {
+    zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6',
+    seven: '7', eight: '8', nine: '9', ten: '10', eleven: '11', twelve: '12',
+    thirteen: '13', fourteen: '14', fifteen: '15', sixteen: '16', seventeen: '17',
+    eighteen: '18', nineteen: '19', twenty: '20', thirty: '30', forty: '40',
+    fifty: '50', sixty: '60', seventy: '70', eighty: '80', ninety: '90'
+  };
+
   function normalizeTranslation(value) {
     return String(value || '')
       .toLowerCase()
@@ -96,6 +104,39 @@
       .replace(/[.!?,;:—–-]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  function translationCore(value) {
+    let text = normalizeTranslation(value);
+    // Expand contractions so "don't" and "do not" are the same answer.
+    text = text
+      .replace(/\bcannot\b/g, 'can not')
+      .replace(/\bwon't\b/g, 'will not')
+      .replace(/\bcan't\b/g, 'can not')
+      .replace(/\bshan't\b/g, 'shall not')
+      .replace(/\b(\w+)n't\b/g, '$1 not')
+      .replace(/\bi'm\b/g, 'i am')
+      .replace(/\b(you|we|they)'re\b/g, '$1 are')
+      .replace(/\b(i|you|we|they)'ve\b/g, '$1 have')
+      .replace(/\b(he|she|it|i|you|we|they)'ll\b/g, '$1 will')
+      .replace(/\b(he|she|it)'s\b/g, '$1 is');
+    // Normalize numbers ("at eight" = "at 8").
+    text = text.replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/g, (word) => TRANSLATION_NUMBER_WORDS[word]);
+    // Ignore articles/demonstratives and optional words that do not change the grammar task.
+    text = text
+      .replace(/\b(a|an|the|this|that|these|those)\b/g, ' ')
+      .replace(/\bo'?clock\b/g, ' ')
+      .replace(/\bright now\b/g, 'now')
+      .replace(/\b(movies|movie|films?|cinemas?)\b/g, 'cinema')
+      .replace(/\b(matches?|games?)\b/g, 'game')
+      .replace(/\b(telephones?|phones?)\b/g, 'phone')
+      .replace(/\b(veterinarians?|veterinary)\b/g, 'vet');
+    return text.replace(/\s+/g, ' ').trim();
+  }
+
+  function translationsMatch(value, accepted) {
+    const core = translationCore(value);
+    return Array.isArray(accepted) && accepted.some((variant) => translationCore(variant) === core);
   }
 
   function formVariants(form) {
@@ -1375,6 +1416,12 @@
             ${lastResult.correct
               ? `<div class="correct-answer">Твой перевод: ${esc(lastResult.userAnswer || '—')}</div>`
               : `<div class="wrong-answer">Твой перевод: ${esc(lastResult.userAnswer || '—')}</div><div class="correct-answer">Вариант: ${esc(displayCorrectAnswer(lastResult.q))}</div>`}
+            ${lastResult.overridden ? `<div class="translation-override-note">Засчитано как верный вариант перевода.</div>` : ''}
+            ${!lastResult.correct ? `
+              <div class="translation-override">
+                <span>Перевод верный по смыслу?</span>
+                <button class="btn btn-secondary btn-sm" type="button" data-translation-accept>${ICONS.check} Засчитать</button>
+              </div>` : ''}
             <p>${esc(lastResult.q.explanation)}</p>
           </div>`;
       } else {
@@ -1446,6 +1493,7 @@
       btn.addEventListener('click', () => submitChoice(btn.dataset.option, btn));
     });
     $('[data-check-input]', quizRoot)?.addEventListener('click', checkInputAnswer);
+    $('[data-translation-accept]', quizRoot)?.addEventListener('click', acceptTranslationAnswer);
     $('[data-check]', quizRoot)?.addEventListener('click', () => {
       const q = currentQuestion();
       if (q.type === 'input') checkInputAnswer();
@@ -1500,10 +1548,22 @@
       input?.focus();
       return;
     }
-    const normalize = quiz.opts.type === 'translation' ? normalizeTranslation : normAnswer;
-    const correct = q.answers.some((answer) => normalize(answer) === normalize(value));
+    const correct = quiz.opts.type === 'translation'
+      ? translationsMatch(value, q.answers)
+      : q.answers.some((answer) => normAnswer(answer) === normAnswer(value));
     quiz.userAnswer = value;
     commitAnswer(correct, value);
+  }
+
+  function acceptTranslationAnswer() {
+    if (!quiz || quiz.opts.type !== 'translation' || !quiz.answered) return;
+    const last = quiz.results[quiz.results.length - 1];
+    if (!last || last.correct) return;
+    last.correct = true;
+    last.overridden = true;
+    quiz.correct += 1;
+    sfx('correct');
+    renderQuiz();
   }
 
   function toggleToken(id) {
