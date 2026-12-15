@@ -80,13 +80,39 @@
     return forms[2];
   }
 
+  const CONTRACTION_ALIASES = {
+    dont: "don't", doesnt: "doesn't", didnt: "didn't", isnt: "isn't", arent: "aren't",
+    wasnt: "wasn't", werent: "weren't", havent: "haven't", hasnt: "hasn't", hadnt: "hadn't",
+    wont: "won't", wouldnt: "wouldn't", cant: "can't", couldnt: "couldn't",
+    shouldnt: "shouldn't", mustnt: "mustn't", im: "i'm", youre: "you're", weve: "we've",
+    theyre: "they're", ive: "i've", youve: "you've", theyve: "they've", youll: "you'll",
+    theyll: "they'll", hes: "he's", shes: "she's", its: "it's", thats: "that's"
+  };
+
+  function expandContractions(text) {
+    let result = String(text || '').replace(/\b(dont|doesnt|didnt|isnt|arent|wasnt|werent|havent|hasnt|hadnt|wont|wouldnt|cant|couldnt|shouldnt|mustnt|im|youre|weve|theyre|ive|youve|theyve|youll|theyll|hes|shes|its|thats)\b/g, (word) => CONTRACTION_ALIASES[word]);
+    result = result
+      .replace(/\bcannot\b/g, 'can not')
+      .replace(/\bwon't\b/g, 'will not')
+      .replace(/\bcan't\b/g, 'can not')
+      .replace(/\bshan't\b/g, 'shall not')
+      .replace(/\b(\w+)n't\b/g, '$1 not')
+      .replace(/\bi'm\b/g, 'i am')
+      .replace(/\b(you|we|they)'re\b/g, '$1 are')
+      .replace(/\b(i|you|we|they)'ve\b/g, '$1 have')
+      .replace(/\b(he|she|it|i|you|we|they)'ll\b/g, '$1 will')
+      .replace(/\b(he|she|it)'s\b/g, '$1 is');
+    return result;
+  }
+
   function normAnswer(value) {
-    return String(value || '')
+    const text = String(value || '')
       .toLowerCase()
       .replace(/[’`]/g, "'")
       .replace(/[.!?,;:]+$/g, '')
       .replace(/\s+/g, ' ')
       .trim();
+    return expandContractions(text).replace(/\s+/g, ' ').trim();
   }
 
   const TRANSLATION_NUMBER_WORDS = {
@@ -107,19 +133,7 @@
   }
 
   function translationCore(value) {
-    let text = normalizeTranslation(value);
-    // Expand contractions so "don't" and "do not" are the same answer.
-    text = text
-      .replace(/\bcannot\b/g, 'can not')
-      .replace(/\bwon't\b/g, 'will not')
-      .replace(/\bcan't\b/g, 'can not')
-      .replace(/\bshan't\b/g, 'shall not')
-      .replace(/\b(\w+)n't\b/g, '$1 not')
-      .replace(/\bi'm\b/g, 'i am')
-      .replace(/\b(you|we|they)'re\b/g, '$1 are')
-      .replace(/\b(i|you|we|they)'ve\b/g, '$1 have')
-      .replace(/\b(he|she|it|i|you|we|they)'ll\b/g, '$1 will')
-      .replace(/\b(he|she|it)'s\b/g, '$1 is');
+    let text = expandContractions(normalizeTranslation(value));
     // Normalize numbers ("at eight" = "at 8").
     text = text.replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/g, (word) => TRANSLATION_NUMBER_WORDS[word]);
     // Ignore articles/demonstratives and optional words that do not change the grammar task.
