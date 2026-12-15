@@ -56,6 +56,10 @@
     return shuffle(list).slice(0, count);
   }
 
+  function pickRandom(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
   function localKey(date = new Date()) {
     const y = date.getFullYear();
     const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -1277,8 +1281,15 @@
      Quiz engine (lessons, exams, quick mix, final)
      ------------------------------------------------------- */
 
-  const CORRECT_CAT = ['Мур! Точно!', 'В яблочко!', 'Брусника гордится!', 'Мяу! Так держать!', 'Идеально, как усы!'];
-  const WRONG_CAT = ['Почти! Запомни правило.', 'Не расстраивайся, попробуем ещё.', 'Мяу… здесь другая форма.', 'Сейчас разложим по полочкам.'];
+  const CORRECT_CAT = [
+    'МЯУМЯУМЯУМЯУ', 'УРРРРРРРР', 'МУР-МУР-МУР', 'Мур! Точно!', 'В яблочко!',
+    'Брусника гордится!', 'Мяу! Так держать!', 'Идеально, как усы!', 'ПУРРРР-МЯУ!', 'Идеальные формы!'
+  ];
+  const WRONG_CAT = [
+    'Мяу… здесь другая форма.', 'УРРРР? Почти!', 'МУР-МУР. Попробуем ещё.',
+    'Не расстраивайся, попробуем ещё.', 'Сейчас разложим по полочкам.',
+    'ПРРРР… Не сдаёмся.', 'Мяу! Ещё разок.', 'Ничего, повторим.'
+  ];
 
   function startQuiz(questions, opts = {}) {
     if (!questions || !questions.length) return;
@@ -1365,12 +1376,14 @@
     let bubbleText;
     if (quiz.opts.type === 'translation') {
       bubbleText = quiz.answered
-        ? (lastResult && lastResult.correct ? 'Мур! Время раскрыто.' : 'Почти! Смотри, какое это время.')
-        : 'Переведи на английский. Время не подскажем.';
+        ? (lastResult && lastResult.correct
+          ? pickRandom(['Мур! Время раскрыто.', 'МЯУМЯУ! Время раскрыто.', 'УРРРР! Время раскрыто.'])
+          : pickRandom(['Почти! Смотри, какое это время.', 'УРРРР? Смотри, какое это время.', 'МУР-МУР. Время раскрыто.']))
+        : pickRandom(CAT_TRANSLATE_IDLE);
     } else {
       bubbleText = quiz.answered
         ? (lastResult && lastResult.correct ? CORRECT_CAT[quiz.results.length % CORRECT_CAT.length] : WRONG_CAT[quiz.results.length % WRONG_CAT.length])
-        : 'Спокойно. Читаем предложение и ищем подсказку.';
+        : pickRandom(CAT_IDLE);
     }
     const bubbleClass = quiz.answered ? (lastResult && lastResult.correct ? 'good' : 'bad') : '';
     const typeLabel = quiz.opts.type === 'translation' ? (quiz.answered ? 'Время раскрыто' : 'Время скрыто') : questionTypeLabel(q.type);
@@ -2292,7 +2305,7 @@
   function renderFlashcard(progress) {
     const s = trainerSession;
     const verb = s.verbs[s.index];
-    const bubble = s.flipped ? 'Ну как? Уже запомнил?' : 'Сначала вспомни две формы. Потом переверни.';
+    const bubble = s.flipped ? pickRandom(CAT_CARDS_FLIPPED) : pickRandom(CAT_CARDS_IDLE);
     quizRoot.innerHTML = `
       <div class="quiz-screen">
         ${trainerTop(progress)}
@@ -2359,8 +2372,8 @@
     const verb = question.verb;
     const answered = s.answered;
     const bubble = answered
-      ? (s.lastCorrect ? 'Мур! Форма в кармане.' : 'Мяу… запомни эту тройку.')
-      : 'Выбери правильную форму. Не спеши.';
+      ? (s.lastCorrect ? pickRandom(CORRECT_CAT) : pickRandom(WRONG_CAT))
+      : pickRandom(CAT_TRAINER_CHOICE);
     quizRoot.innerHTML = `
       <div class="quiz-screen">
         ${trainerTop(progress)}
@@ -2433,7 +2446,7 @@
         <div class="quiz-body quiz-body-trainer">
           <div class="quiz-cat-col">
             <img src="${CAT_SOFT}" alt="Брусника" data-cat>
-            <div class="quiz-bubble ${answered ? (s.lastCorrect ? 'good' : 'bad') : ''}">${answered ? (s.lastCorrect ? 'Идеальные формы!' : 'Ничего, повторим.') : 'Напиши две формы. Вспоминай тройку.'}</div>
+            <div class="quiz-bubble ${answered ? (s.lastCorrect ? 'good' : 'bad') : ''}">${answered ? (s.lastCorrect ? pickRandom(CORRECT_CAT) : pickRandom(WRONG_CAT)) : pickRandom(CAT_TRAINER_WRITE)}</div>
           </div>
           <div class="question-card panel">
             <div class="q-kicker"><span>${esc(verb.ru)}</span><span class="q-type">Письмо</span></div>
@@ -2846,7 +2859,7 @@
         void img.offsetWidth;
         img.classList.add('cat-wiggle');
         playMeow();
-        const phrase = CAT_TIPS[Math.floor(Math.random() * CAT_TIPS.length)];
+        const phrase = pickRandom(CAT_TIPS.concat(CAT_PLAYFUL));
         if (Math.random() < 0.6) toast('Мяу!', phrase, '🐾');
       });
     });
