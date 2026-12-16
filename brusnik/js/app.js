@@ -1200,6 +1200,7 @@
                 <h3>${esc(use.title)}</h3>
                 <p>${esc(use.text)}</p>
                 <span class="use-example">${esc(use.en)}</span>
+                ${use.ru ? `<span class="use-translation">${esc(use.ru)}</span>` : ''}
               </article>`).join('')}
           </div>
         </section>
@@ -1227,7 +1228,7 @@
             ${tense.mistakes.map((m) => `
               <article class="mistake-card">
                 <div class="mistake-side wrong"><span class="mistake-label">Так не говорим</span><span class="mistake-text">${esc(m.wrong)}</span></div>
-                <div class="mistake-side right"><span class="mistake-label">А вот так — да</span><span class="mistake-text">${esc(m.right)}</span></div>
+                <div class="mistake-side right"><span class="mistake-label">А вот так — да</span><span class="mistake-text">${esc(m.right)}</span>${m.ru ? `<span class="mistake-translation">${esc(m.ru)}</span>` : ''}</div>
                 <div class="mistake-why"><b>Почему:</b> ${esc(m.why)}</div>
               </article>`).join('')}
           </div>
@@ -2762,7 +2763,7 @@
             <span class="cr-name">${esc(t.title)}</span>
             <span class="cr-formula">${esc(t.formula)}</span>
             <span class="cr-markers">${esc(t.markers.slice(0, 3).join(', '))}</span>
-            <span class="cr-example">${esc(t.examples[0].en)}</span>
+            <span class="cr-example">${esc(t.examples[0].en)}${t.examples[0].ru ? `<small>${esc(t.examples[0].ru)}</small>` : ''}</span>
           </div>`).join('')}
       </div>
       <div class="cheat-tip"><img src="${CAT_FACE}" alt="" data-cat><span>Совет Брусники: сначала найди маркер времени, потом выбирай формулу. В 80% случаев этого достаточно.</span></div>

@@ -10,10 +10,10 @@ const TENSES = [
     formulaNote: "he / she / it → глагол + -s",
     intro: "Present Simple — это про привычки, факты и всё, что происходит по расписанию. Время как будто смотрит на жизнь с высоты: не «прямо сейчас», а «вообще, всегда, обычно».",
     uses: [
-      { title: "Привычки и рутина", text: "Регулярные действия и ежедневные ритуалы.", en: "I drink coffee every morning." },
-      { title: "Факты и истины", text: "То, что верно всегда или почти всегда.", en: "Cats sleep a lot." },
-      { title: "Расписания", text: "Поезда, уроки, рейсы — по расписанию.", en: "The train leaves at 9:15." },
-      { title: "Чувства и состояния", text: "know, love, want, need, believe — обычно без Continuous.", en: "She knows the answer." }
+      { title: "Привычки и рутина", text: "Регулярные действия и ежедневные ритуалы.", en: "I drink coffee every morning.", ru: "Я пью кофе каждое утро." },
+      { title: "Факты и истины", text: "То, что верно всегда или почти всегда.", en: "Cats sleep a lot.", ru: "Кошки много спят." },
+      { title: "Расписания", text: "Поезда, уроки, рейсы — по расписанию.", en: "The train leaves at 9:15.", ru: "Поезд отправляется в 9:15." },
+      { title: "Чувства и состояния", text: "know, love, want, need, believe — обычно без Continuous.", en: "She knows the answer.", ru: "Она знает ответ." }
     ],
     markers: ["every day", "usually", "often", "always", "sometimes", "never", "on Mondays", "at 7 o'clock"],
     examples: [
@@ -22,9 +22,9 @@ const TENSES = [
       { sign: "?", en: "Does he like sushi?", ru: "Он любит суши?" }
     ],
     mistakes: [
-      { wrong: "She work here.", right: "She works here.", why: "В 3-м лице единственного числа (he / she / it) добавляем -s." },
-      { wrong: "He doesn't likes coffee.", right: "He doesn't like coffee.", why: "После doesn't глагол всегда в первой форме." },
-      { wrong: "I am know the answer.", right: "I know the answer.", why: "know — глагол состояния, Continuous с ним не используется." }
+      { wrong: "She work here.", right: "She works here.", ru: "Она здесь работает.", why: "В 3-м лице единственного числа (he / she / it) добавляем -s." },
+      { wrong: "He doesn't likes coffee.", right: "He doesn't like coffee.", ru: "Он не любит кофе.", why: "После doesn't глагол всегда в первой форме." },
+      { wrong: "I am know the answer.", right: "I know the answer.", ru: "Я знаю ответ.", why: "know — глагол состояния, Continuous с ним не используется." }
     ],
     tip: "Если действие повторяется — Present Simple. Если происходит прямо сейчас — Present Continuous. Брусника проверяет: у тебя есть слово usually? Значит, Simple.",
     questions: [
@@ -46,10 +46,10 @@ const TENSES = [
     formulaNote: "am → I; is → he / she / it; are → you / we / they",
     intro: "Present Continuous показывает действие в процессе: оно началось, идёт и ещё не закончилось. Это кадр из фильма, а не описание всего фильма.",
     uses: [
-      { title: "Действие сейчас", text: "Происходит в момент речи.", en: "Look! The cat is sleeping." },
-      { title: "Временная ситуация", text: "Не навсегда, а на этот период.", en: "I'm living with friends this month." },
-      { title: "Изменения", text: "Ситуация развивается прямо сейчас.", en: "Prices are rising." },
-      { title: "Договорённости", text: "Точно запланировано на ближайшее будущее.", en: "We're meeting at six." }
+      { title: "Действие сейчас", text: "Происходит в момент речи.", en: "Look! The cat is sleeping.", ru: "Смотри! Кошка спит." },
+      { title: "Временная ситуация", text: "Не навсегда, а на этот период.", en: "I'm living with friends this month.", ru: "В этом месяце я живу с друзьями." },
+      { title: "Изменения", text: "Ситуация развивается прямо сейчас.", en: "Prices are rising.", ru: "Цены растут." },
+      { title: "Договорённости", text: "Точно запланировано на ближайшее будущее.", en: "We're meeting at six.", ru: "Мы встречаемся в шесть." }
     ],
     markers: ["now", "right now", "at the moment", "currently", "these days", "Look!", "Listen!"],
     examples: [
@@ -58,11 +58,11 @@ const TENSES = [
       { sign: "?", en: "Are you listening?", ru: "Ты слушаешь?" }
     ],
     mistakes: [
-      { wrong: "I am know the answer.", right: "I know the answer.", why: "know, love, want, need — глаголы состояния, для них обычно Present Simple." },
-      { wrong: "She is run.", right: "She is running.", why: "После am / is / are нужен глагол с -ing: is running." },
-      { wrong: "He is always lose his keys.", right: "He is always losing his keys.", why: "always + Continuous выражает раздражение, но глагол всё равно с -ing." }
+      { wrong: "I am know the answer.", right: "I know the answer.", ru: "Я знаю ответ.", why: "know, love, want, need — глаголы состояния, для них обычно Present Simple." },
+      { wrong: "She is run.", right: "She is running.", ru: "Она бежит.", why: "После am / is / are нужен глагол с -ing: is running." },
+      { wrong: "He is always lose his keys.", right: "He is always losing his keys.", ru: "Он вечно теряет ключи.", why: "always + Continuous выражает раздражение, но глагол всё равно с -ing." }
     ],
-    tip: "Слова now, at the moment — сигнал Continuous. Но если глагол про состояние (know, love, want), Брусника советует не включать Continuous.",
+    tip: "Слова now, at the moment — сигнал Continuous. Но если глагол про состояние (know, love, want), Брусника советует не использовать Continuous.",
     questions: [
       { type: "input", prompt: "Look! The cat ___ (chase) a fly.", ru: "Смотри! Кошка гоняется за мухой.", answers: ["is chasing"], hint: "Look! — сигнал действия прямо сейчас.", explanation: "The cat = it → is chasing. Действие происходит в момент речи." },
       { type: "choice", prompt: "I ___ to the gym these days.", ru: "В эти дни я хожу в зал.", options: ["am going", "go", "will go", "went"], answer: "am going", explanation: "these days — временная ситуация, поэтому Present Continuous." },
@@ -82,10 +82,10 @@ const TENSES = [
     formulaNote: "did / didn't → глагол возвращается в V1",
     intro: "Past Simple — главный рассказчик о прошлом. Законченное действие, известное время, последовательность событий — всё сюда.",
     uses: [
-      { title: "Завершённое действие", text: "Мы знаем, когда это было.", en: "We visited Grandma last Sunday." },
-      { title: "Последовательность", text: "События идут одно за другим.", en: "He woke up, made coffee and left." },
-      { title: "Привычки в прошлом", text: "Раньше делали регулярно, сейчас нет.", en: "I played football as a kid." },
-      { title: "Состояния в прошлом", text: "Чувства и факты в конкретный момент прошлого.", en: "I felt happy yesterday." }
+      { title: "Завершённое действие", text: "Мы знаем, когда это было.", en: "We visited Grandma last Sunday.", ru: "Мы навестили бабушку в прошлое воскресенье." },
+      { title: "Последовательность", text: "События идут одно за другим.", en: "He woke up, made coffee and left.", ru: "Он проснулся, сварил кофе и ушёл." },
+      { title: "Привычки в прошлом", text: "Раньше делали регулярно, сейчас нет.", en: "I played football as a kid.", ru: "В детстве я играл в футбол." },
+      { title: "Состояния в прошлом", text: "Чувства и факты в конкретный момент прошлого.", en: "I felt happy yesterday.", ru: "Вчера я чувствовал себя счастливым." }
     ],
     markers: ["yesterday", "last week", "two days ago", "in 2019", "when I was a child"],
     examples: [
@@ -94,9 +94,9 @@ const TENSES = [
       { sign: "?", en: "Did you see it?", ru: "Ты это видел?" }
     ],
     mistakes: [
-      { wrong: "I didn't went there.", right: "I didn't go there.", why: "didn't забирает прошедшее время себе, поэтому go в V1." },
-      { wrong: "Did you saw him?", right: "Did you see him?", why: "После did — только V1." },
-      { wrong: "She buyed a new phone.", right: "She bought a new phone.", why: "buy — неправильный глагол: buy — bought — bought." }
+      { wrong: "I didn't went there.", right: "I didn't go there.", ru: "Я туда не ходил.", why: "didn't забирает прошедшее время себе, поэтому go в V1." },
+      { wrong: "Did you saw him?", right: "Did you see him?", ru: "Ты его видел?", why: "После did — только V1." },
+      { wrong: "She buyed a new phone.", right: "She bought a new phone.", ru: "Она купила новый телефон.", why: "buy — неправильный глагол: buy — bought — bought." }
     ],
     tip: "V2 нужен в утверждении. В вопросе и отрицании did уже показывает прошлое, а глагол возвращается в первую форму.",
     questions: [
@@ -118,10 +118,10 @@ const TENSES = [
     formulaNote: "will — решение сейчас; going to — план или очевидность",
     intro: "В будущем есть два главных инструмента: will для спонтанных решений и обещаний, be going to для заранее продуманных планов и предсказаний по видимым признакам.",
     uses: [
-      { title: "Спонтанное решение", text: "Решаем прямо в момент речи.", en: "The phone is ringing — I'll answer it!" },
-      { title: "Обещание и предложение", text: "Обещаем, предлагаем, помогаем.", en: "I'll help you with that." },
-      { title: "План или намерение", text: "Уже решили заранее.", en: "We're going to move next month." },
-      { title: "Предсказание по признакам", text: "Видим доказательство прямо сейчас.", en: "Look at those clouds! It's going to rain." }
+      { title: "Спонтанное решение", text: "Решаем прямо в момент речи.", en: "The phone is ringing — I'll answer it!", ru: "Телефон звонит — я отвечу!" },
+      { title: "Обещание и предложение", text: "Обещаем, предлагаем, помогаем.", en: "I'll help you with that.", ru: "Я помогу тебе с этим." },
+      { title: "План или намерение", text: "Уже решили заранее.", en: "We're going to move next month.", ru: "Мы собираемся переехать в следующем месяце." },
+      { title: "Предсказание по признакам", text: "Видим доказательство прямо сейчас.", en: "Look at those clouds! It's going to rain.", ru: "Посмотри на те тучи! Сейчас пойдёт дождь." }
     ],
     markers: ["tomorrow", "next week", "soon", "in 2030", "I think", "probably", "Look!"],
     examples: [
@@ -130,9 +130,9 @@ const TENSES = [
       { sign: "?", en: "Will you join us? / Are you going to study?", ru: "Ты к нам присоединишься? / Ты собираешься учиться?" }
     ],
     mistakes: [
-      { wrong: "I will to go home.", right: "I will go home.", why: "После will — только V1, без to." },
-      { wrong: "She will come?", right: "Will she come?", why: "В вопросе will выходит на первое место." },
-      { wrong: "Look at the clouds! It will rain.", right: "Look at the clouds! It's going to rain.", why: "Предсказание по видимому признаку → be going to." }
+      { wrong: "I will to go home.", right: "I will go home.", ru: "Я пойду домой.", why: "После will — только V1, без to." },
+      { wrong: "She will come?", right: "Will she come?", ru: "Она придёт?", why: "В вопросе will выходит на первое место." },
+      { wrong: "Look at the clouds! It will rain.", right: "Look at the clouds! It's going to rain.", ru: "Посмотри на тучи! Сейчас пойдёт дождь.", why: "Предсказание по видимому признаку → be going to." }
     ],
     tip: "Спонтанное решение — will. Заранее запланированное — be going to. А если есть точное время и договорённость, кошка напомнит про Present Continuous.",
     questions: [
@@ -154,10 +154,10 @@ const TENSES = [
     formulaNote: "was → I / he / she / it; were → you / we / they",
     intro: "Past Continuous — это фон для истории. Действие уже шло, когда что-то другое его прервало или просто происходило рядом.",
     uses: [
-      { title: "Прерванное действие", text: "Длилось, пока его не прервали.", en: "I was cooking when he called." },
-      { title: "Фон истории", text: "Атмосфера и обстоятельства.", en: "It was raining, and the cat was sleeping." },
-      { title: "Параллельные действия", text: "Два процесса шли одновременно.", en: "While I was reading, she was drawing." },
-      { title: "Временная ситуация", text: "Так было некоторое время в прошлом.", en: "They were staying at a hotel that week." }
+      { title: "Прерванное действие", text: "Длилось, пока его не прервали.", en: "I was cooking when he called.", ru: "Я готовил, когда он позвонил." },
+      { title: "Фон истории", text: "Атмосфера и обстоятельства.", en: "It was raining, and the cat was sleeping.", ru: "Шёл дождь, а кошка спала." },
+      { title: "Параллельные действия", text: "Два процесса шли одновременно.", en: "While I was reading, she was drawing.", ru: "Пока я читал, она рисовала." },
+      { title: "Временная ситуация", text: "Так было некоторое время в прошлом.", en: "They were staying at a hotel that week.", ru: "В ту неделю они жили в гостинице." }
     ],
     markers: ["while", "when", "at 8 pm yesterday", "all evening", "from 5 to 7"],
     examples: [
@@ -166,9 +166,9 @@ const TENSES = [
       { sign: "?", en: "What were you doing?", ru: "Что ты делал?" }
     ],
     mistakes: [
-      { wrong: "I was cook.", right: "I was cooking.", why: "После was / were нужен V-ing." },
-      { wrong: "They was playing.", right: "They were playing.", why: "They → were." },
-      { wrong: "While I cooked, she called.", right: "While I was cooking, she called.", why: "Долгий фон после while → Past Continuous." }
+      { wrong: "I was cook.", right: "I was cooking.", ru: "Я готовил.", why: "После was / were нужен V-ing." },
+      { wrong: "They was playing.", right: "They were playing.", ru: "Они играли.", why: "They → were." },
+      { wrong: "While I cooked, she called.", right: "While I was cooking, she called.", ru: "Пока я готовил, она позвонила.", why: "Долгий фон после while → Past Continuous." }
     ],
     tip: "Долгое действие — Past Continuous, короткое, которое его прервало, — Past Simple. Брусника любит спать, когда что-то падает: was sleeping — упало.",
     questions: [
@@ -190,10 +190,10 @@ const TENSES = [
     formulaNote: "have → I / you / we / they; has → he / she / it",
     intro: "Present Perfect соединяет прошлое и настоящее. Мы не говорим, когда именно это было, — нам важен опыт или результат, который виден сейчас.",
     uses: [
-      { title: "Опыт", text: "Что-то случалось в жизни когда-либо.", en: "I have been to London." },
-      { title: "Результат сейчас", text: "Прошлое действие объясняет настоящее.", en: "I've lost my keys — I can't open the door." },
-      { title: "Незаконченный период", text: "Период ещё не закончился: today, this week.", en: "I've done a lot today." },
-      { title: "С since и for", text: "Как долго длится состояние или ситуация.", en: "We have known each other since 2018." }
+      { title: "Опыт", text: "Что-то случалось в жизни когда-либо.", en: "I have been to London.", ru: "Я бывал в Лондоне." },
+      { title: "Результат сейчас", text: "Прошлое действие объясняет настоящее.", en: "I've lost my keys — I can't open the door.", ru: "Я потерял ключи — не могу открыть дверь." },
+      { title: "Незаконченный период", text: "Период ещё не закончился: today, this week.", en: "I've done a lot today.", ru: "Я многое сделал сегодня." },
+      { title: "С since и for", text: "Как долго длится состояние или ситуация.", en: "We have known each other since 2018.", ru: "Мы знакомы друг с другом с 2018 года." }
     ],
     markers: ["just", "already", "yet", "ever", "never", "since", "for", "recently", "so far", "this week"],
     examples: [
@@ -202,9 +202,9 @@ const TENSES = [
       { sign: "?", en: "Have you seen this film?", ru: "Ты видел этот фильм?" }
     ],
     mistakes: [
-      { wrong: "I have saw it.", right: "I have seen it.", why: "После have / has нужна третья форма: seen." },
-      { wrong: "I have done it yesterday.", right: "I did it yesterday.", why: "yesterday — законченное время, поэтому Past Simple." },
-      { wrong: "She have been here.", right: "She has been here.", why: "She → has." }
+      { wrong: "I have saw it.", right: "I have seen it.", ru: "Я это видел.", why: "После have / has нужна третья форма: seen." },
+      { wrong: "I have done it yesterday.", right: "I did it yesterday.", ru: "Я сделал это вчера.", why: "yesterday — законченное время, поэтому Past Simple." },
+      { wrong: "She have been here.", right: "She has been here.", ru: "Она была здесь.", why: "She → has." }
     ],
     tip: "Present Perfect связывает прошлое с настоящим. Если есть yesterday или last week — это Past Simple. Брусника не путает хвост с лапой.",
     questions: [
@@ -226,10 +226,10 @@ const TENSES = [
     formulaNote: "подчёркиваем процесс и его длительность",
     intro: "Это время отвечает на вопрос «как долго?» и показывает процесс, который начался раньше и всё ещё продолжается — или только что закончился, оставив видимый результат.",
     uses: [
-      { title: "Длительность до сейчас", text: "Действие началось и продолжается.", en: "I've been studying for two hours." },
-      { title: "Видимый результат", text: "Следы недавнего процесса.", en: "Her eyes are red — she's been crying." },
-      { title: "Акцент на процессе", text: "Важно не количество, а само течение.", en: "He's been fixing the bike all morning." },
-      { title: "How long", text: "Часто с вопросами о продолжительности.", en: "How long have you been learning English?" }
+      { title: "Длительность до сейчас", text: "Действие началось и продолжается.", en: "I've been studying for two hours.", ru: "Я учусь уже два часа." },
+      { title: "Видимый результат", text: "Следы недавнего процесса.", en: "Her eyes are red — she's been crying.", ru: "У неё красные глаза — она плакала." },
+      { title: "Акцент на процессе", text: "Важно не количество, а само течение.", en: "He's been fixing the bike all morning.", ru: "Он всё утро чинит велосипед." },
+      { title: "How long", text: "Часто с вопросами о продолжительности.", en: "How long have you been learning English?", ru: "Как долго ты учишь английский?" }
     ],
     markers: ["for", "since", "all day", "lately", "recently", "how long"],
     examples: [
@@ -238,9 +238,9 @@ const TENSES = [
       { sign: "?", en: "How long have you been learning English?", ru: "Как долго ты учишь английский?" }
     ],
     mistakes: [
-      { wrong: "I have been know him for years.", right: "I have known him for years.", why: "know — глагол состояния, Continuous не используется." },
-      { wrong: "She has been work here.", right: "She has been working here.", why: "После been нужен V-ing." },
-      { wrong: "I am waiting for two hours.", right: "I have been waiting for two hours.", why: "Длительность до настоящего → have been + V-ing." }
+      { wrong: "I have been know him for years.", right: "I have known him for years.", ru: "Я знаю его много лет.", why: "know — глагол состояния, Continuous не используется." },
+      { wrong: "She has been work here.", right: "She has been working here.", ru: "Она работает здесь.", why: "После been нужен V-ing." },
+      { wrong: "I am waiting for two hours.", right: "I have been waiting for two hours.", ru: "Я жду уже два часа.", why: "Длительность до настоящего → have been + V-ing." }
     ],
     tip: "Если важно, сколько длится действие до сейчас, — have been + V-ing. Если важен результат-количество — Present Perfect. Брусника считает часы сна: has been sleeping.",
     questions: [
@@ -262,10 +262,10 @@ const TENSES = [
     formulaNote: "had одинаково для всех лиц",
     intro: "Past Perfect показывает, что одно прошлое событие случилось раньше другого. Это «прошлое в прошлом» — важный слой повествования.",
     uses: [
-      { title: "Раньше другого прошлого", text: "Сначала одно, потом второе.", en: "The cat had eaten before we arrived." },
-      { title: "Причина прошлого", text: "Объясняет состояние в прошлом.", en: "I was tired because I hadn't slept." },
-      { title: "После before / after", text: "Порядок событий становится очевидным.", en: "After she had rested, she went out." },
-      { title: "Косвенная речь", text: "Передаём слова, сказанные в прошлом.", en: "He said he had seen the film." }
+      { title: "Раньше другого прошлого", text: "Сначала одно, потом второе.", en: "The cat had eaten before we arrived.", ru: "Кошка поела до того, как мы пришли." },
+      { title: "Причина прошлого", text: "Объясняет состояние в прошлом.", en: "I was tired because I hadn't slept.", ru: "Я устал, потому что не спал." },
+      { title: "После before / after", text: "Порядок событий становится очевидным.", en: "After she had rested, she went out.", ru: "После того как она отдохнула, она вышла на улицу." },
+      { title: "Косвенная речь", text: "Передаём слова, сказанные в прошлом.", en: "He said he had seen the film.", ru: "Он сказал, что видел этот фильм." }
     ],
     markers: ["by the time", "before", "after", "already", "just", "never", "when"],
     examples: [
@@ -274,9 +274,9 @@ const TENSES = [
       { sign: "?", en: "Had you finished by six?", ru: "Ты закончил к шести?" }
     ],
     mistakes: [
-      { wrong: "When I arrived, he already left.", right: "When I arrived, he had already left.", why: "Он ушёл раньше, чем я пришёл → Past Perfect." },
-      { wrong: "I had went home.", right: "I had gone home.", why: "После had — V3: gone." },
-      { wrong: "After she had came, we ate.", right: "After she had come, we ate.", why: "После had — V3: come." }
+      { wrong: "When I arrived, he already left.", right: "When I arrived, he had already left.", ru: "Когда я пришёл, он уже ушёл.", why: "Он ушёл раньше, чем я пришёл → Past Perfect." },
+      { wrong: "I had went home.", right: "I had gone home.", ru: "Я уже ушёл домой.", why: "После had — V3: gone." },
+      { wrong: "After she had came, we ate.", right: "After she had come, we ate.", ru: "После того как она пришла, мы поели.", why: "После had — V3: come." }
     ],
     tip: "Past Perfect — это прошлое в прошлом. Он показывает, что одно событие случилось раньше другого. Брусника уже поела до того, как ты открыл холодильник.",
     questions: [
@@ -298,10 +298,10 @@ const TENSES = [
     formulaNote: "will be одинаково для всех лиц",
     intro: "Future Continuous рисует будущий кадр: в определённый момент в будущем действие будет в процессе. Также он помогает вежливо спросить о планах.",
     uses: [
-      { title: "Процесс в будущем", text: "В конкретный момент действие будет идти.", en: "At 8 pm I will be watching the match." },
-      { title: "Ожидаемое событие", text: "По плану или естественному ходу.", en: "This time next week we'll be lying on the beach." },
-      { title: "Вежливый вопрос", text: "Не давим, просто интересуемся планами.", en: "Will you be using the car tonight?" },
-      { title: "Фон будущего", text: "Что будет происходить, когда случится другое.", en: "While you are at work, the cat will be sleeping." }
+      { title: "Процесс в будущем", text: "В конкретный момент действие будет идти.", en: "At 8 pm I will be watching the match.", ru: "В восемь вечера я буду смотреть матч." },
+      { title: "Ожидаемое событие", text: "По плану или естественному ходу.", en: "This time next week we'll be lying on the beach.", ru: "В это же время на следующей неделе мы будем лежать на пляже." },
+      { title: "Вежливый вопрос", text: "Не давим, просто интересуемся планами.", en: "Will you be using the car tonight?", ru: "Ты будешь пользоваться машиной сегодня вечером?" },
+      { title: "Фон будущего", text: "Что будет происходить, когда случится другое.", en: "While you are at work, the cat will be sleeping.", ru: "Пока ты на работе, кошка будет спать." }
     ],
     markers: ["at 8 pm tomorrow", "this time next week", "in the future", "while"],
     examples: [
@@ -310,9 +310,9 @@ const TENSES = [
       { sign: "?", en: "Will you be working tomorrow?", ru: "Ты будешь работать завтра?" }
     ],
     mistakes: [
-      { wrong: "I will watching the match.", right: "I will be watching the match.", why: "Нужна связка will be + V-ing." },
-      { wrong: "I will be watch the match.", right: "I will be watching the match.", why: "После be нужен V-ing." },
-      { wrong: "At this time tomorrow I watch TV.", right: "At this time tomorrow I will be watching TV.", why: "Процесс в конкретный будущий момент → Future Continuous." }
+      { wrong: "I will watching the match.", right: "I will be watching the match.", ru: "Я буду смотреть матч.", why: "Нужна связка will be + V-ing." },
+      { wrong: "I will be watch the match.", right: "I will be watching the match.", ru: "Я буду смотреть матч.", why: "После be нужен V-ing." },
+      { wrong: "At this time tomorrow I watch TV.", right: "At this time tomorrow I will be watching TV.", ru: "Завтра в это же время я буду смотреть телевизор.", why: "Процесс в конкретный будущий момент → Future Continuous." }
     ],
     tip: "Если в будущем есть момент времени и процесс — will be + V-ing. Брусника в это время будет спать, даже если ты позвонишь.",
     questions: [
@@ -334,10 +334,10 @@ const TENSES = [
     formulaNote: "подчёркиваем длительность до события в прошлом",
     intro: "Past Perfect Continuous — это длительность перед прошлым событием. Действие началось раньше, шло какое-то время и либо продолжалось к тому моменту, либо только что закончилось.",
     uses: [
-      { title: "Длительность до прошлого", text: "Сколько времени длилось к моменту в прошлом.", en: "She had been waiting for an hour when the bus came." },
-      { title: "Причина прошлого", text: "Объясняет состояние или результат.", en: "The ground was wet because it had been raining." },
-      { title: "Акцент на процессе", text: "Важно, как долго и непрерывно.", en: "They had been cooking all day." },
-      { title: "Перед другим прошлым", text: "Процесс до второго события.", en: "He had been feeling unwell before the trip." }
+      { title: "Длительность до прошлого", text: "Сколько времени длилось к моменту в прошлом.", en: "She had been waiting for an hour when the bus came.", ru: "Она ждала уже час, когда пришёл автобус." },
+      { title: "Причина прошлого", text: "Объясняет состояние или результат.", en: "The ground was wet because it had been raining.", ru: "Земля была мокрая, потому что шёл дождь." },
+      { title: "Акцент на процессе", text: "Важно, как долго и непрерывно.", en: "They had been cooking all day.", ru: "Они готовили весь день." },
+      { title: "Перед другим прошлым", text: "Процесс до второго события.", en: "He had been feeling unwell before the trip.", ru: "Он плохо себя чувствовал перед поездкой." }
     ],
     markers: ["for", "since", "all day", "before", "when", "by the time"],
     examples: [
@@ -346,9 +346,9 @@ const TENSES = [
       { sign: "?", en: "Had you been studying?", ru: "Ты учился до этого?" }
     ],
     mistakes: [
-      { wrong: "I had been wait for an hour.", right: "I had been waiting for an hour.", why: "После been нужен V-ing." },
-      { wrong: "She had been knowing him.", right: "She had known him.", why: "know — глагол состояния, Continuous не используется." },
-      { wrong: "I was waiting for an hour when the bus came.", right: "I had been waiting for an hour when the bus came.", why: "Длительность до прошлого события → had been + V-ing." }
+      { wrong: "I had been wait for an hour.", right: "I had been waiting for an hour.", ru: "Я ждал уже час.", why: "После been нужен V-ing." },
+      { wrong: "She had been knowing him.", right: "She had known him.", ru: "Она знала его.", why: "know — глагол состояния, Continuous не используется." },
+      { wrong: "I was waiting for an hour when the bus came.", right: "I had been waiting for an hour when the bus came.", ru: "Я ждал уже час, когда пришёл автобус.", why: "Длительность до прошлого события → had been + V-ing." }
     ],
     tip: "Как Present Perfect Continuous, но действие длилось до определённого момента в прошлом. Брусника ждала корм два часа — и это было до твоего прихода.",
     questions: [
@@ -370,10 +370,10 @@ const TENSES = [
     formulaNote: "will have одинаково для всех лиц",
     intro: "Future Perfect смотрит на будущее и говорит: к определённому моменту действие уже будет завершено. Это язык дедлайнов и обещаний с датой.",
     uses: [
-      { title: "Завершение к сроку", text: "К будущему моменту результат будет готов.", en: "I will have finished by six." },
-      { title: "Дедлайны", text: "Работа, проект, отчёт — к дате.", en: "We will have completed the project by 2030." },
-      { title: "До другого будущего", text: "Сначала завершим, потом случится другое.", en: "By the time you arrive, I will have cooked dinner." },
-      { title: "Обещание с результатом", text: "Подчёркиваем, что точно успеем.", en: "She will have written the article by Friday." }
+      { title: "Завершение к сроку", text: "К будущему моменту результат будет готов.", en: "I will have finished by six.", ru: "К шести я закончу." },
+      { title: "Дедлайны", text: "Работа, проект, отчёт — к дате.", en: "We will have completed the project by 2030.", ru: "К 2030 году мы завершим проект." },
+      { title: "До другого будущего", text: "Сначала завершим, потом случится другое.", en: "By the time you arrive, I will have cooked dinner.", ru: "К твоему приходу я уже приготовлю ужин." },
+      { title: "Обещание с результатом", text: "Подчёркиваем, что точно успеем.", en: "She will have written the article by Friday.", ru: "К пятнице она напишет статью." }
     ],
     markers: ["by", "by then", "by the time", "before", "in two years"],
     examples: [
@@ -382,9 +382,9 @@ const TENSES = [
       { sign: "?", en: "Will you have done it?", ru: "Ты это сделаешь к тому времени?" }
     ],
     mistakes: [
-      { wrong: "I will have finish the report.", right: "I will have finished the report.", why: "После will have — V3: finished." },
-      { wrong: "By 2030 I will finish the project.", right: "By 2030 I will have finished the project.", why: "Завершение к будущему моменту → will have + V3." },
-      { wrong: "I will have went home.", right: "I will have gone home.", why: "go — went — gone; после have нужна V3." }
+      { wrong: "I will have finish the report.", right: "I will have finished the report.", ru: "Я закончу отчёт.", why: "После will have — V3: finished." },
+      { wrong: "By 2030 I will finish the project.", right: "By 2030 I will have finished the project.", ru: "К 2030 году я завершу проект.", why: "Завершение к будущему моменту → will have + V3." },
+      { wrong: "I will have went home.", right: "I will have gone home.", ru: "Я уже уйду домой.", why: "go — went — gone; после have нужна V3." }
     ],
     tip: "Future Perfect — к моменту в будущем действие уже будет завершено. Брусника к твоему приходу уже будет спать на клавиатуре.",
     questions: [
@@ -406,10 +406,10 @@ const TENSES = [
     formulaNote: "самая длинная конструкция — для рекордов длительности",
     intro: "Future Perfect Continuous подчёркивает, как долго действие будет длиться к определённому моменту в будущем. Используется реже, но звучит очень эффектно.",
     uses: [
-      { title: "Длительность к будущему", text: "Сколько будет длиться к моменту X.", en: "By June, I will have been learning English for five years." },
-      { title: "Рекорды и стаж", text: "Опыт работы, учёбы, жизни где-то.", en: "Next month, she will have been working here for ten years." },
-      { title: "Причина будущего результата", text: "Процесс объяснит состояние.", en: "By 8 pm, they will have been playing for three hours." },
-      { title: "Эмоциональный акцент", text: "Смотри, как долго это уже будет тянуться!", en: "By the time the cat wakes up, I will have been working for two hours." }
+      { title: "Длительность к будущему", text: "Сколько будет длиться к моменту X.", en: "By June, I will have been learning English for five years.", ru: "К июню я буду учить английский уже пять лет." },
+      { title: "Рекорды и стаж", text: "Опыт работы, учёбы, жизни где-то.", en: "Next month, she will have been working here for ten years.", ru: "В следующем месяце она будет работать здесь уже десять лет." },
+      { title: "Причина будущего результата", text: "Процесс объяснит состояние.", en: "By 8 pm, they will have been playing for three hours.", ru: "К восьми вечера они будут играть уже три часа." },
+      { title: "Эмоциональный акцент", text: "Смотри, как долго это уже будет тянуться!", en: "By the time the cat wakes up, I will have been working for two hours.", ru: "К тому времени, как кошка проснётся, я буду работать уже два часа." }
     ],
     markers: ["by ... for", "by the time ...", "for five years", "next month"],
     examples: [
@@ -418,9 +418,9 @@ const TENSES = [
       { sign: "?", en: "Will you have been waiting long?", ru: "Ты будешь ждать уже долго?" }
     ],
     mistakes: [
-      { wrong: "I will have been learn English.", right: "I will have been learning English.", why: "После been нужен V-ing." },
-      { wrong: "By June, I will learn English for five years.", right: "By June, I will have been learning English for five years.", why: "Длительность к будущему моменту → will have been + V-ing." },
-      { wrong: "I will have been known him for years.", right: "I will have known him for years.", why: "know — глагол состояния; Continuous не нужен." }
+      { wrong: "I will have been learn English.", right: "I will have been learning English.", ru: "Я буду учить английский.", why: "После been нужен V-ing." },
+      { wrong: "By June, I will learn English for five years.", right: "By June, I will have been learning English for five years.", ru: "К июню я буду учить английский уже пять лет.", why: "Длительность к будущему моменту → will have been + V-ing." },
+      { wrong: "I will have been known him for years.", right: "I will have known him for years.", ru: "Я буду знать его много лет.", why: "know — глагол состояния; Continuous не нужен." }
     ],
     tip: "Самый длинный из времён. Используй, когда важно, сколько действие будет длиться к будущему моменту. Брусника к этому времени будет спать уже восемь часов.",
     questions: [
