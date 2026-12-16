@@ -180,6 +180,20 @@
   function tenseById(id) { return TENSES.find((t) => t.id === id); }
   function levelById(id) { return LEVELS.find((l) => l.id === Number(id)); }
 
+  function formulaText(tense) {
+    if (Array.isArray(tense.formulas) && tense.formulas.length) {
+      return tense.formulas.map((variant) => `${variant.label}: ${variant.formula}`).join(' · ');
+    }
+    return tense.formula;
+  }
+
+  function formulaPartsHTML(formula) {
+    return formula.split(' + ').map((part, i) => {
+      const cls = /V|been|be|am|is|are|have|has|had|will|do|does|did/i.test(part) ? 'is-verb' : /^S$/.test(part) ? 'is-subject' : '';
+      return `${i ? '<span class="formula-plus">+</span>' : ''}<span class="formula-part ${cls}">${esc(part)}</span>`;
+    }).join('');
+  }
+
   function totalQuestions() {
     return TENSES.reduce((sum, t) => sum + t.questions.length, 0) + LEVELS.reduce((sum, l) => sum + l.exam.length, 0);
   }
@@ -280,6 +294,12 @@
       examPassed,
       done: lessonsDone === level.tenses.length && examPassed
     };
+  }
+
+  function levelNeedsExam(level) {
+    if (!level) return false;
+    const exam = state.exams[level.id];
+    return level.tenses.every(isLessonDone) && !(exam && exam.passed);
   }
 
   function getNextStep() {
@@ -840,7 +860,7 @@
         <h3>${esc(tense.title)}</h3>
         <p class="tense-card-ru">${esc(tense.ru)}</p>
         <p class="tense-card-tagline">${esc(tense.tagline)}</p>
-        <div class="tense-formula-mini">${esc(tense.formula)}</div>
+        <div class="tense-formula-mini">${Array.isArray(tense.formulas) && tense.formulas.length ? tense.formulas.map((variant) => `<span class="tense-formula-line"><b>${esc(variant.label)}</b> ${esc(variant.formula)}</span>`).join('') : esc(tense.formula)}</div>
         <p class="tense-card-desc">${esc(tense.uses[0].text)}</p>
         <div class="tense-markers">${tense.markers.slice(0, 3).map((m) => `<span>${esc(m)}</span>`).join('')}</div>
         <div class="tense-card-progress">
@@ -1156,8 +1176,7 @@
     const entry = state.lessons[tense.id];
     const stars = entry ? starsFor(entry.best, entry.total) : 0;
     const nextTense = getNextTense(tense);
-    const formulaParts = tense.formula.split(' + ');
-
+    const lessonExamPending = levelNeedsExam(level);
     app.innerHTML = `
       <div class="lesson-shell">
         <div class="breadcrumb">
@@ -1181,13 +1200,17 @@
         </header>
 
         <section class="formula-panel">
-          <div class="formula-label">Формула</div>
-          <div class="formula">
-            ${formulaParts.map((part, i) => {
-              const cls = /V|been|be|am|is|are|have|has|had|will|do|does|did/i.test(part) ? 'is-verb' : /^S$/.test(part) ? 'is-subject' : '';
-              return `${i ? '<span class="formula-plus">+</span>' : ''}<span class="formula-part ${cls}">${esc(part)}</span>`;
-            }).join('')}
-          </div>
+          <div class="formula-label">${Array.isArray(tense.formulas) && tense.formulas.length > 1 ? 'Формулы' : 'Формула'}</div>
+          ${Array.isArray(tense.formulas) && tense.formulas.length ? `
+            <div class="formula-stack">
+              ${tense.formulas.map((variant, index) => `
+                <div class="formula-variant">
+                  <span class="formula-variant-label">${esc(variant.label)}</span>
+                  <div class="formula">${formulaPartsHTML(variant.formula)}</div>
+                </div>
+                ${index < tense.formulas.length - 1 ? '<div class="formula-or">или</div>' : ''}
+              `).join('')}
+            </div>` : `<div class="formula">${formulaPartsHTML(tense.formula)}</div>`}
           <div class="formula-note">${esc(tense.formulaNote)}</div>
           <img src="${CAT_FACE}" alt="" class="formula-cat">
         </section>
@@ -1247,7 +1270,9 @@
 
         <div class="lesson-bottom-nav">
           <a class="btn btn-secondary" href="#/level/${level.id}">${ICONS.back} К уровню</a>
-          ${nextTense ? `
+          ${lessonExamPending
+            ? `<button class="btn btn-dark" type="button" data-start-level-exam="${level.id}">${ICONS.trophy} Сдать экзамен уровня ${ICONS.arrow}</button>`
+            : nextTense ? `
             <div class="nav-next">
               <div style="text-align:right">
                 <small>Следующий урок</small>
@@ -1263,6 +1288,7 @@
         startQuiz(tense.questions, { type: 'lesson', lessonId: tense.id, levelId: tense.level, title: tense.title });
       });
     });
+    $('[data-start-level-exam]', app)?.addEventListener('click', () => startExam(level));
     $$('[data-cheatsheet]', app).forEach((btn) => btn.addEventListener('click', openCheatSheet));
     bindCatClicks(app);
   }
@@ -1439,7 +1465,7 @@
             <div class="translation-reveal">
               <span class="translation-reveal-label">Это было</span>
               <b>${esc(tense.title)}</b>
-              <small>${esc(tense.ru)} · ${esc(tense.formula)}</small>
+              <small>${esc(tense.ru)} · ${esc(formulaText(tense))}</small>
             </div>
             ${lastResult.correct
               ? `<div class="correct-answer">Твой перевод: ${esc(lastResult.userAnswer || '—')}</div>`
@@ -1744,17 +1770,25 @@
     const opts = q ? q.opts : {};
     const wrong = q ? q.results.filter((r) => !r.correct) : [];
     const title = data.pct === 100 ? 'Идеальный мур!' : data.pct >= 80 ? 'Отличная работа!' : data.pct >= 60 ? 'Хороший результат' : 'Брусника верит в тебя';
+    const level = data.levelId ? levelById(data.levelId) : null;
+    const nextTense = data.lessonId ? getNextTense(tenseById(data.lessonId)) : null;
+    const examPending = data.type === 'lesson' && Boolean(level) && levelNeedsExam(level);
+    const nextLevel = data.type === 'exam' && level && data.passed
+      ? LEVELS.find((item) => item.id === level.id + 1) || null
+      : null;
     const message = data.type === 'lesson'
-      ? (data.passed ? 'Урок засчитан. Можно двигаться дальше или закрепить результат.' : 'Пока не засчитано: нужно 60%. Загляни в теорию и попробуй ещё раз — кошка подождёт.')
+      ? (data.passed
+        ? (examPending ? 'Оба урока уровня пройдены. Следующий шаг — экзамен уровня.' : 'Урок засчитан. Можно двигаться дальше или закрепить результат.')
+        : 'Пока не засчитано: нужно 60%. Загляни в теорию и попробуй ещё раз — кошка подождёт.')
       : data.type === 'exam'
-        ? (data.passed ? 'Экзамен уровня сдан. Следующий уровень уже ждёт.' : 'Для экзамена нужно 70%. Повтори теорию и возвращайся.')
+        ? (data.passed
+          ? (nextLevel ? 'Экзамен уровня сдан. Следующий уровень уже ждёт.' : 'Экзамен уровня сдан. Все шесть уровней пройдены!')
+          : 'Для экзамена нужно 70%. Повтори теорию и возвращайся.')
         : data.type === 'final'
           ? (data.passed ? 'Экзамен Брусники сдан!' : 'Нужно 80%. Повтори материал и попробуй снова.')
           : data.type === 'translation'
             ? 'Перевод завершён. Время каждого предложения раскрывалось после проверки.'
             : 'Разминка окончена. Можно продолжить урок или ещё размяться.';
-    const level = data.levelId ? levelById(data.levelId) : null;
-    const nextTense = data.lessonId ? getNextTense(tenseById(data.lessonId)) : null;
     const stars = starsFor(data.correct, data.total);
 
     quizRoot.innerHTML = `
@@ -1790,8 +1824,10 @@
             <div class="result-actions">
               <button class="btn btn-secondary" type="button" data-retry>${ICONS.cards} Ещё раз</button>
               ${data.type === 'lesson' ? `<a class="btn" href="#/lesson/${data.lessonId}">К теории ${ICONS.arrow}</a>` : ''}
-              ${data.type === 'lesson' && data.passed && nextTense ? `<a class="btn btn-dark" href="#/lesson/${nextTense.id}">Следующий урок ${ICONS.arrow}</a>` : ''}
+              ${data.type === 'lesson' && !examPending && data.passed && nextTense ? `<a class="btn btn-dark" href="#/lesson/${nextTense.id}">Следующий урок ${ICONS.arrow}</a>` : ''}
+              ${examPending ? `<button class="btn btn-dark" type="button" data-start-level-exam="${level.id}">${ICONS.trophy} Сдать экзамен уровня ${ICONS.arrow}</button>` : ''}
               ${data.type === 'exam' && level ? `<a class="btn" href="#/level/${level.id}">К уровню ${ICONS.arrow}</a>` : ''}
+              ${data.type === 'exam' && level && data.passed && nextLevel ? `<a class="btn btn-dark" href="#/level/${nextLevel.id}">Следующий уровень ${ICONS.arrow}</a>` : ''}
               ${data.type === 'final' ? `<a class="btn" href="#/levels">К уровням ${ICONS.arrow}</a>` : ''}
               ${data.type === 'quick' ? `<button class="btn" type="button" data-quick-again>${ICONS.sparkle} Ещё разминку</button>` : ''}
               ${data.type === 'translation' ? `<button class="btn" type="button" data-translation-again>${ICONS.sparkle} Ещё перевод</button>` : ''}
@@ -1802,6 +1838,10 @@
       </div>`;
 
     $('[data-retry]', quizRoot)?.addEventListener('click', retryQuiz);
+    $('[data-start-level-exam]', quizRoot)?.addEventListener('click', (event) => {
+      const target = levelById(Number(event.currentTarget.dataset.startLevelExam));
+      if (target) startExam(target);
+    });
     $('[data-quick-again]', quizRoot)?.addEventListener('click', () => {
       closeQuiz();
       startQuickQuiz();
@@ -1811,7 +1851,10 @@
       startTranslationSession();
     });
     $('[data-exit-quiz]', quizRoot)?.addEventListener('click', () => closeQuiz(true));
-    $$('a[href^="#/"]', quizRoot).forEach((a) => a.addEventListener('click', () => closeQuiz()));
+    $$('a[href^="#/"]', quizRoot).forEach((a) => a.addEventListener('click', () => {
+      // Same-route links do not fire hashchange, so refresh the underlying page.
+      closeQuiz(a.getAttribute('href') === location.hash);
+    }));
     bindCatClicks(quizRoot);
   }
 
@@ -2561,7 +2604,10 @@
       startTrainerWithVerbs(verbs, mode);
     });
     quizRoot.querySelector('[data-trainer-exit]')?.addEventListener('click', () => closeQuiz(true));
-    $$('a[href^="#/"]', quizRoot).forEach((a) => a.addEventListener('click', () => closeQuiz()));
+    $$('a[href^="#/"]', quizRoot).forEach((a) => a.addEventListener('click', () => {
+      // Same-route links do not fire hashchange, so refresh the underlying page.
+      closeQuiz(a.getAttribute('href') === location.hash);
+    }));
     bindCatClicks(quizRoot);
   }
 
@@ -2761,7 +2807,7 @@
         ${TENSES.map((t) => `
           <div class="cheat-row">
             <span class="cr-name">${esc(t.title)}</span>
-            <span class="cr-formula">${esc(t.formula)}</span>
+            <span class="cr-formula">${Array.isArray(t.formulas) && t.formulas.length ? t.formulas.map((variant) => `<span class="cr-formula-line"><b>${esc(variant.label)}</b> ${esc(variant.formula)}</span>`).join('') : esc(t.formula)}</span>
             <span class="cr-markers">${esc(t.markers.slice(0, 3).join(', '))}</span>
             <span class="cr-example">${esc(t.examples[0].en)}${t.examples[0].ru ? `<small>${esc(t.examples[0].ru)}</small>` : ''}</span>
           </div>`).join('')}

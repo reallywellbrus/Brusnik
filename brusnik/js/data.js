@@ -115,6 +115,10 @@ const TENSES = [
     ru: "Простое будущее",
     tagline: "«Я сделаю это / я собираюсь»",
     formula: "S + will + V1 / S + am / is / are + going to + V1",
+    formulas: [
+      { label: "will", formula: "S + will + V1" },
+      { label: "be going to", formula: "S + am / is / are + going to + V1" }
+    ],
     formulaNote: "will — решение сейчас; going to — план или очевидность",
     intro: "В будущем есть два главных инструмента: will для спонтанных решений и обещаний, be going to для заранее продуманных планов и предсказаний по видимым признакам.",
     uses: [
@@ -174,7 +178,7 @@ const TENSES = [
     questions: [
       { type: "input", prompt: "At 8 pm yesterday, I ___ (watch) a film.", ru: "Вчера в восемь вечера я смотрел фильм.", answers: ["was watching"], hint: "Действие в процессе в конкретный момент прошлого.", explanation: "I → was watching." },
       { type: "choice", prompt: "They ___ football when it started to rain.", ru: "Они играли в футбол, когда начался дождь.", options: ["were playing", "was playing", "played", "are playing"], answer: "were playing", explanation: "Долгий фон → Past Continuous. They → were playing." },
-      { type: "order", prompt: "Собери предложение", ru: "Пока я читал, кошка спала.", tokens: ["While I was reading,", "the cat", "slept"], answer: "While I was reading, the cat slept", explanation: "While + Past Continuous, затем короткое действие в Past Simple." },
+      { type: "order", prompt: "Собери предложение", ru: "Пока я читал, кошка спала.", tokens: ["While I was reading,", "the cat", "was sleeping"], answer: "While I was reading, the cat was sleeping", explanation: "Оба действия длились одновременно → Past Continuous в обеих частях: was reading, was sleeping." },
       { type: "input", prompt: "She ___ (not / listen) to music at seven.", ru: "В семь она не слушала музыку.", answers: ["wasn't listening", "was not listening"], hint: "Отрицание с she в Past Continuous.", explanation: "She → wasn't listening." },
       { type: "choice", prompt: "What ___ at 10 pm?", ru: "Что ты делал в 10 вечера?", options: ["were you doing", "did you do", "was you doing", "are you doing"], answer: "were you doing", explanation: "Вопрос к процессу в прошлом: What were you doing?" },
       { type: "choice", prompt: "I ___ when the phone rang.", ru: "Я готовил, когда зазвонил телефон.", options: ["was cooking", "cooked", "were cooking", "am cooking"], answer: "was cooking", explanation: "Процесс был прерван звонком: was cooking." }
@@ -357,7 +361,7 @@ const TENSES = [
       { type: "input", prompt: "He ___ (not / feel) well for days before the trip.", ru: "Он плохо чувствовал себя несколько дней до поездки.", answers: ["hadn't been feeling", "had not been feeling"], hint: "Отрицание had not been + V-ing.", explanation: "hadn't been feeling." },
       { type: "input", prompt: "The ground was wet because it ___ (rain).", ru: "Земля была мокрая, потому что шёл дождь.", answers: ["had been raining"], hint: "Причина состояния в прошлом.", explanation: "Дождь шёл до того, как земля стала мокрой → had been raining." },
       { type: "order", prompt: "Собери предложение", ru: "К тому времени, как мы встретились, она училась два часа.", tokens: ["By the time", "we met,", "she", "had been studying", "for two hours"], answer: "By the time we met, she had been studying for two hours", explanation: "By the time + Past Simple, then had been + V-ing." },
-      { type: "choice", prompt: "I ___ for the cat for hours before I found him.", ru: "Я искал кошку несколько часов, прежде чем нашёл.", options: ["had been looking", "looked", "have been looking", "was looking"], answer: "had been looking", explanation: "Длительность до другого прошлого действия → had been looking." }
+      { type: "choice", prompt: "I ___ for the cat for hours before I found her.", ru: "Я искал кошку несколько часов, прежде чем нашёл.", options: ["had been looking", "looked", "have been looking", "was looking"], answer: "had been looking", explanation: "Длительность до другого прошлого действия → had been looking." }
     ]
   },
   {
@@ -483,7 +487,7 @@ const LEVELS = [
       { type: "input", prompt: "They ___ (not / sleep) when we came in.", ru: "Они не спали, когда мы вошли.", answers: ["weren't sleeping", "were not sleeping"], explanation: "Фон в прошлом → weren't sleeping." },
       { type: "choice", prompt: "I ___ to Paris in 2019.", ru: "Я был в Париже в 2019 году.", options: ["was", "have been", "were", "have gone"], answer: "was", explanation: "in 2019 — законченное время → Past Simple: was." },
       { type: "input", prompt: "He ___ (live) here since 2020.", ru: "Он живёт здесь с 2020 года.", answers: ["has lived"], explanation: "since 2020 + состояние → has lived." },
-      { type: "choice", prompt: "While the cat ___ on the sofa, the dog stole its food.", ru: "Пока кошка спала на диване, собака украла её еду.", options: ["was sleeping", "slept", "has slept", "had slept"], answer: "was sleeping", explanation: "Долгий фон с while → was sleeping." }
+      { type: "choice", prompt: "While the cat ___ on the sofa, the dog stole her food.", ru: "Пока кошка спала на диване, собака украла её еду.", options: ["was sleeping", "slept", "has slept", "had slept"], answer: "was sleeping", explanation: "Долгий фон с while → was sleeping." }
     ]
   },
   {
